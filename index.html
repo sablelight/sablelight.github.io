@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sablelight — Backend / Full-Stack Developer</title>
+<meta name="description" content="Backend and full-stack developer. Go, Python, C#, PostgreSQL, Playwright, Cloudflare Workers, Linux systems.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">sablelight</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="RESUME.pdf" download>Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ───────────────────────── HERO ───────────────────────── -->
+<section id="top" class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Available for junior backend / full-stack roles</p>
+    <h1>Backend developer who likes<br>systems that <em>hold up</em> under load.</h1>
+    <p class="lede">
+      I build software end to end and debug it properly when it breaks — going after
+      the actual cause rather than the obvious one. Go, Python, C#, PostgreSQL, Redis,
+      Playwright, Cloudflare Workers, and comfortable deep in Linux when the problem is
+      below the application.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects">See the work</a>
+      <a class="btn ghost" href="mailto:">Email me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── PROJECTS ───────────────────────── -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <h2 class="section-title">Projects</h2>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Webhook Client</h3>
+        <span class="badge original">Original work</span>
+      </div>
+      <p class="lede-sm">
+        A Windows desktop client for composing and sending webhook payloads — built
+        twice, in two stacks, from the same spec.
+      </p>
+      <ul class="points">
+        <li><strong>C# / .NET 10 / WPF</strong> — <code>HttpClient</code> transport, async request handling, JSON payload construction, XAML UI.</li>
+        <li><strong>Python / Tkinter</strong> — same tool via <code>requests</code>, with background <code>threading</code> so a slow endpoint never freezes the window.</li>
+        <li>Built deliberately in parallel to see how the same problems — async I/O, threading, UI separation — get solved idiomatically in .NET versus Python.</li>
+      </ul>
+      <ul class="tags"><li>C#</li><li>.NET 10</li><li>WPF</li><li>Python</li><li>Tkinter</li><li>HTTP</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Marketplace Scraper</h3>
+        <span class="badge">Extended open source</span>
+      </div>
+      <p class="lede-sm">
+        Took two separate open-source marketplace scrapers and turned them into one desktop
+        application — then kept it working as the source sites changed underneath it.
+      </p>
+      <ul class="points">
+        <li><strong>Flask HTTP API backend</strong> giving both marketplaces one consistent interface — run, stop, stream results, credentials, saved listings, state filtering, export.</li>
+        <li><strong>Electron desktop front end</strong> consuming that API over IPC.</li>
+        <li><strong>Playwright</strong> automation for Facebook Marketplace with WebKit and Chromium support; eBay via a Scrapy spider plus a separate Playwright path.</li>
+        <li>Results stream while a scrape is still running, so the UI updates live instead of blocking.</li>
+        <li>The two upstream scrapers are other people's work — mine is the integration, the API layer, the desktop app and keeping it alive.</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>Flask</li><li>Playwright</li><li>Electron</li><li>Scrapy</li><li>IPC</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Automated Codebase Rebrand</h3>
+        <span class="badge original">Original work</span>
+      </div>
+      <p class="lede-sm">
+        A migration pipeline for renaming a brand across an entire codebase — correctly,
+        verifiably, and reversibly.
+      </p>
+      <ul class="points">
+        <li>Rewrote <strong>1,094 files</strong> and roughly <strong>560,000 occurrences</strong> across file names, directories, source, config and docs.</li>
+        <li>Moved Go module paths and <strong>2,583 import statements</strong> in lockstep — all <strong>2,760 Go files still parse</strong> and every rewritten JSON file is still valid JSON afterwards.</li>
+        <li>Excluded <strong>3,935 compiled binaries (8.9&nbsp;GB)</strong> on purpose, then verified them byte-identical before and after.</li>
+        <li>Shipped with a full operation log and an undo script.</li>
+      </ul>
+      <ul class="tags"><li>Go</li><li>Refactoring</li><li>Tooling</li><li>Automation</li><li>Git</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Linux Host Repair — Bluetooth dropout</h3>
+        <span class="badge original">Original work</span>
+      </div>
+      <p class="lede-sm">
+        A real workstation fault, diagnosed from the evidence rather than by guessing,
+        on a machine with a Realtek RTL8852BE combo chip.
+      </p>
+      <ul class="points">
+        <li><strong>Ruled out the obvious causes first.</strong> Seven days of kernel logs showed zero USB disconnect or retry events; PipeWire reported no audio errors; rfkill and the power daemons came up clean.</li>
+        <li>Found two causes that only make sense together: the radio's <strong>USB autosuspend</strong> putting it to sleep mid-session, and the <code>rtw89</code> driver's <strong>Wi-Fi power save</strong> — Wi-Fi and Bluetooth share one antenna on this silicon, so Wi-Fi latency spikes were taking Bluetooth down with them.</li>
+        <li>Fixed via <code>modprobe.d</code> driver options, a NetworkManager drop-in, and a <strong>systemd</strong> oneshot unit to apply at boot.</li>
+        <li>Wrote the <code>sysfs</code> helper to resolve the radio by VID:PID rather than a hardcoded bus path, because bus numbers renumber across reboots.</li>
+      </ul>
+      <ul class="tags"><li>Linux</li><li>systemd</li><li>Kernel drivers</li><li>USB</li><li>Networking</li><li>Debugging</li></ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- ───────────────────────── OSS ───────────────────────── -->
+<section id="oss" class="section alt">
+  <div class="wrap">
+    <h2 class="section-title">Open source contribution</h2>
+    <div class="card">
+      <div class="card-head">
+        <h3>YAGPDB — Go, PostgreSQL, Redis</h3>
+        <span class="badge">Contributor</span>
+      </div>
+      <p class="lede-sm">
+        I contributed features and bug fixes to a large open-source Go Discord bot —
+        200k+ lines upstream, Gin, PostgreSQL, Redis, around 78 feature plugins.
+        This is upstream work I added to, not a codebase I wrote.
+      </p>
+      <ul class="points">
+        <li><strong>Ticketing extension</strong> — persisted ticket transcripts to PostgreSQL with HTML export, added transcript and stats commands, quick-response tags, staff claim/transfer, and a web admin panel.</li>
+        <li><strong>Economy and role shop</strong> — currency system, role-based rewards, scheduled-event handling.</li>
+        <li><strong>Giveaway module</strong> — button interactions, winner DMs on end or reroll, ephemeral error replies so failures never leak into the channel.</li>
+        <li><strong>Bug fixes</strong> — an infinite loop in XP-to-level when base XP or multiplier was zero; Redis key mismatches that silently stopped panel settings persisting; filter dropdown state and filter-aware pagination.</li>
+        <li><strong>Reliability</strong> — config cache with pub/sub invalidation, maintenance mode hardened to hide whole categories, privileged commands gated behind explicit permission checks.</li>
+      </ul>
+      <ul class="tags"><li>Go</li><li>PostgreSQL</li><li>Redis</li><li>Gin</li><li>API design</li><li>Pubsub</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── STACK ───────────────────────── -->
+<section id="stack" class="section">
+  <div class="wrap">
+    <h2 class="section-title">Stack</h2>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h3>Languages</h3>
+        <p>Go · Python · TypeScript · JavaScript · C# / .NET · Bash · SQL</p>
+      </div>
+      <div class="stack-col">
+        <h3>Backend</h3>
+        <p>PostgreSQL · Redis · REST API design · Gin · Discord API · async I/O · threading</p>
+      </div>
+      <div class="stack-col">
+        <h3>Frontend</h3>
+        <p>HTML · CSS · JavaScript · React · single-file SPAs · XAML</p>
+      </div>
+      <div class="stack-col">
+        <h3>Automation</h3>
+        <p>Playwright · BeautifulSoup · proxy rotation · async scraping · large-scale refactoring</p>
+      </div>
+      <div class="stack-col">
+        <h3>Infrastructure</h3>
+        <p>Linux · systemd · NetworkManager · USB / driver stack · sysfs · Cloudflare Workers · KV · cron</p>
+      </div>
+      <div class="stack-col">
+        <h3>Tooling</h3>
+        <p>Git · Docker · Gradle · Rider / Visual Studio · shell automation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── CONTACT ───────────────────────── -->
+<section id="contact" class="section alt">
+  <div class="wrap">
+    <h2 class="section-title">Get in touch</h2>
+    <p class="lede">Open to junior backend and full-stack roles. Happy to talk through any of the projects above in detail — including the parts that didn't work first.</p>
+    <ul class="contact-list">
+      <li><span>Email</span><a href="mailto:"></a></li>
+      <li><span>GitHub</span><a href="https://github.com/sablelight" rel="noopener">github.com/sablelight</a></li>
+      <li><span>Location</span>[City, Country]</li>
+      <li><span>Resume</span><a href="RESUME.pdf" download>Download PDF</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built by hand with no framework. <span id="year"></span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
